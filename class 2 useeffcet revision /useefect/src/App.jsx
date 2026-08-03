@@ -1,28 +1,33 @@
-import { useEffect, useState } from "react"
-
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./class 3/Navbar";
+import Home from "./class 3/Home";
+import About from "./class 3/About";
+import Contact from "./class 3/Contact";
+import Students from "./class 3/Students";
+import StudentDetail from "./class 3/StudentDetail";
+import NotFound from "./class 3/NotFound";
 
 const App = () => {
-  const [count, setcount] = useState(0)
-  let [apidata, setapidata] = useState([])
-  useEffect(() => {
-   fetch('https://jsonplaceholder.typicode.com/todos')
-     .then(response => response.json())
-     .then(json => setapidata(json))
-    
-  }, [count])
-  
   return (
     <div>
-      {apidata.map(item => (
-        <div key={item.id}>
-          <h3>{item.title}</h3>
-         
-        </div>
-      ))}   
-      <p>{count}</p>
-      <button onClick={()=> setcount(count + 1)}>click</button>
-    </div>
-  )
-}
+      {/* the links live in Navbar, and it stays visible on every page */}
+      <Navbar />
 
-export default App
+      <hr />
+
+      {/* only ONE of these routes renders, the one matching the URL */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/students" element={<Students />} />
+        {/* ":id" is a URL parameter, read inside StudentDetail with useParams() */}
+        <Route path="/students/:id" element={<StudentDetail />} />
+        {/* "*" matches anything else -> 404 page */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
+  );
+};
+
+export default App;
